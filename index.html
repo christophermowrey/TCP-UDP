@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Interactive network traffic simulator for CS 101 students - see how TCP, UDP, HTTP, and DNS work between computers">
+  <title>Network Traffic Visualizer - CS 101</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header Section -->
+    <header class="header">
+      <h1>Network Traffic Visualizer</h1>
+      <p class="subtitle">Watch real network packets travel between computers</p>
+    </header>
+
+    <!-- Scenario Selection -->
+    <section class="scenario-section">
+      <label for="scenario-select" class="scenario-label">Choose a scenario:</label>
+      <select id="scenario-select" class="scenario-select">
+        <option value="webBrowsing">Basic Web Browsing (TCP + HTTP)</option>
+        <option value="dnsLookup">DNS Lookup (UDP)</option>
+      </select>
+      <div id="scenario-description" class="scenario-description"></div>
+    </section>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- Message Thread Container -->
+      <section class="thread-section">
+        <div class="thread-header">
+          <div class="computer-label computer-label-left">
+            <div class="computer-icon">💻</div>
+            <span>Client Computer</span>
+            <div class="ip-label">192.168.1.100</div>
+          </div>
+          <div class="computer-label computer-label-right">
+            <div class="computer-icon">🖥️</div>
+            <span>Server Computer</span>
+            <div class="ip-label" id="server-ip-label">93.184.216.34</div>
+          </div>
+        </div>
+        
+        <div id="message-thread" class="message-thread">
+          <!-- Packets will be dynamically inserted here -->
+        </div>
+      </section>
+
+      <!-- Commentary Panel -->
+      <aside class="commentary-panel">
+        <h2 class="commentary-title">What's Happening?</h2>
+        <div id="commentary-content" class="commentary-content">
+          <p>Select a scenario and press <strong>Next</strong> or <strong>Auto-Play</strong> to begin the simulation.</p>
+        </div>
+        <div class="step-counter">
+          <span>Step <span id="current-step">0</span> of <span id="total-steps">0</span></span>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Controls -->
+    <section class="controls">
+      <button id="btn-back" class="btn btn-secondary" disabled>
+        <span class="btn-icon">◀</span> Back
+      </button>
+      <button id="btn-next" class="btn btn-primary">
+        Next <span class="btn-icon">▶</span>
+      </button>
+      <button id="btn-reset" class="btn btn-secondary">
+        <span class="btn-icon">↻</span> Reset
+      </button>
+      <button id="btn-autoplay" class="btn btn-autoplay">
+        <span class="btn-icon">▶</span> Auto-Play
+      </button>
+    </section>
+
+    <!-- Legend (Collapsible) -->
+    <section class="legend-section">
+      <button id="legend-toggle" class="legend-toggle">
+        <span id="legend-toggle-icon">▼</span> Field Reference
+      </button>
+      <div id="legend-content" class="legend-content" style="display: none;">
+        <div class="legend-grid">
+          <div class="legend-item">
+            <strong>TCP</strong>
+            <p>Transmission Control Protocol - reliable, connection-based communication</p>
+          </div>
+          <div class="legend-item">
+            <strong>UDP</strong>
+            <p>User Datagram Protocol - fast, connectionless communication</p>
+          </div>
+          <div class="legend-item">
+            <strong>SYN</strong>
+            <p>Synchronize - used to establish a TCP connection</p>
+          </div>
+          <div class="legend-item">
+            <strong>ACK</strong>
+            <p>Acknowledgment - confirms receipt of data</p>
+          </div>
+          <div class="legend-item">
+            <strong>FIN</strong>
+            <p>Finish - used to close a TCP connection</p>
+          </div>
+          <div class="legend-item">
+            <strong>PSH</strong>
+            <p>Push - tells receiver to immediately process data</p>
+          </div>
+          <div class="legend-item">
+            <strong>Port</strong>
+            <p>A number identifying which application receives the data (e.g., port 80 = HTTP, port 53 = DNS)</p>
+          </div>
+          <div class="legend-item">
+            <strong>Sequence Number</strong>
+            <p>Tracks position in the data stream for reliable delivery</p>
+          </div>
+          <div class="legend-item">
+            <strong>IP Address</strong>
+            <p>Unique identifier for a computer on the network</p>
+          </div>
+          <div class="legend-item">
+            <strong>Ephemeral Port</strong>
+            <p>Temporary port number (usually 49152-65535) assigned by client</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>Built for CS 101 students • No external dependencies • <a href="https://github.com/christophermowrey/TCP-UDP" target="_blank">View on GitHub</a></p>
+    </footer>
+  </div>
+
+  <!-- Scripts -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
